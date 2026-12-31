@@ -1,0 +1,36 @@
+name: OakLM Pull Request Review
+description: Reviews each pull request with a low-cost AI model and shows what the review cost
+author: OakLM
+branding:
+  icon: git-pull-request
+  color: green
+inputs:
+  api-key:
+    description: Your OakLM API key, from a repository secret. Get one at https://oaklm.com/#keys
+    required: true
+  model:
+    description: The model that reviews. All IDs are on https://oaklm.com/models
+    default: deepseek-v4.1-flash-1214
+  rules:
+    description: What to look at besides bugs, in your own words
+    default: ''
+  ignore:
+    description: Files to leave out, one pattern per line, such as docs/** or **/*.sql
+    default: ''
+  quiet:
+    description: Set to true to comment only when there is something to look at
+    default: 'false'
+  max-characters:
+    description: The most characters of code to send for one review
+    default: '400000'
+  github-token:
+    description: The token that reads the pull request and writes the comment
+    default: ${{ github.token }}
+outputs:
+  findings:
+    description: How many findings the comment holds
+  cost:
+    description: What the review cost in US dollars, by the price list
+runs:
+  using: node24
+  main: index.mjs
