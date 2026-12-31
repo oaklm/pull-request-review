@@ -102,7 +102,7 @@ We read every finding on the planted bugs, and each named the right cause. In th
 
 So we also let it read 12 merged pull requests of well-known open projects, with 20 to 305 changed lines, and posted nothing. It stayed silent on 11. On one it named a real slip, which we confirmed in the code. A review took about a minute there and cost about $0.002. We do not know what it missed.
 
-You can repeat the first part: `OAKLM_API_KEY=… node measure/measure.mjs <folder of the bug hunt> 3`. Our results are in [measure/results.jsonl](measure/results.jsonl).
+You can repeat the first part: `OAKLM_API_KEY=… node measure/measure.mjs <folder of the bug hunt> 3`. Our results are in [measure/results.jsonl](measure/results.jsonl). To test another reviewer, take the [24 pull requests as a dataset](https://huggingface.co/datasets/oaklm/planted-bug-pull-requests). Its page also says what we learned on the way.
 
 To see a review before you install anything, this prints the one for any pull request you can read, and posts nothing:
 
