@@ -11,6 +11,22 @@ A GitHub Action that reads every pull request with a low-cost AI model and leave
 
 We are [OakLM](https://oaklm.com/?ref=pr-review), and the action uses our paid API. In our test it found the planted bug in 36 of 36 pull requests. [How we tested, and what that does not show](#how-good-is-it).
 
+A comment from our test, word for word:
+
+> ### OakLM found 1 thing to look at
+>
+> **`src/provider.js` line 9** (high)
+>
+> post() now runs inside the retry callback, so every attempt gets a fresh random Idempotency-Key; the provider no longer recognises a repeat of the same payment and can move the money twice when the first attempt was actually accepted but answered 429/5xx or did not answer at all.
+>
+> Example: The provider records the 8000 payment and then answers 503; withRetry sends it again with a different Idempotency-Key, the provider treats it as a new payment and the card is charged 16000 in total.
+>
+> Fix: Build the request once before withRetry and reuse it: const request = post(path, body); const answer = await withRetry(() => send(request), sleep);
+>
+> ---
+>
+> <sub>Read 1 changed file with DeepSeek V4.1 Flash 1214. This review cost $0.00013. A model can miss a bug or be wrong, so this never blocks a merge.</sub>
+
 ## Set up
 
 1. [Get an API key](https://oaklm.com/#keys). Credit starts at $5 and does not expire.
