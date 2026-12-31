@@ -13,3 +13,5 @@ createServer(async (request, response) => {
   const finding = { path, line: Number(line), quote, severity: 'low', problem: `This is a check of the action and no real finding. It read ${whole} files around the change.`, example: '', fix: '' }
   reply({ choices: [{ message: { content: JSON.stringify({ findings: [finding] }) } }], usage: { prompt_tokens: 1, completion_tokens: 1 } })
 }).listen(8787, '127.0.0.1')
+
+export const two = 2
