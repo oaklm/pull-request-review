@@ -15,3 +15,4 @@ createServer(async (request, response) => {
 }).listen(8787, '127.0.0.1')
 
 export const two = 2
+export const three = 3
