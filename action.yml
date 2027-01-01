@@ -1,5 +1,5 @@
-name: OakLM Pull Request Review
-description: Reviews each pull request with a low-cost AI model and shows what the review cost
+name: AI Code Review with DeepSeek by OakLM
+description: Finds bugs in each pull request and says what the review cost. One comment, no blocked merge. Needs an OakLM API key.
 author: OakLM
 branding:
   icon: git-pull-request

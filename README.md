@@ -1,4 +1,4 @@
-# OakLM Pull Request Review
+# AI Code Review with DeepSeek by OakLM
 
 A GitHub Action that reads every pull request with a low-cost AI model and leaves **one** comment: what goes wrong, where, one example and the smallest fix. Then it says what the review cost.
 
