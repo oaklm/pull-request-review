@@ -90,6 +90,8 @@ describe('nothing breaks a build', () => {
     assert.match(none.comment, /nothing to fix.*This review cost \$0\.000027\. This was too much code for a slow second look/s)
     const kept = await act({ answers: [{ findings: [bug] }, '', { findings: [bug] }] })
     assert.deepEqual(kept.asked.map((one) => one.reasoning_effort), ['none', undefined, undefined])
+    // OakLM must not answer without thinking here, or the slow look would never run out of room.
+    assert.ok(kept.asked.every(({ again }) => again === 'off'))
     assert.match(kept.comment, /OakLM found 1 thing/)
     // What the model cannot confirm stays out.
     assert.match((await act({ answers: [{ findings: [bug] }, '', ''] })).comment, /nothing to fix/)

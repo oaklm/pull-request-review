@@ -63,7 +63,7 @@ export async function act({ answers = [], files = [{ filename: 'src/total.js', s
     const reply = (status, value, headers = {}) => (response.writeHead(status, { 'content-type': 'application/json', ...headers }), response.end(typeof value === 'string' ? value : JSON.stringify(value)))
     if (pathname === '/v1/models') return reply(200, { data: [{ id: 'deepseek-v4.1-flash-1214', name: 'DeepSeek V4.1 Flash 1214', pricing: { prompt: '0.000000018', completion: '0.00000009', input_cache_read: '0.0000000015' } }] })
     if (pathname === '/v1/chat/completions') {
-      seen.asked.push({ ...body, key: request.headers.authorization })
+      seen.asked.push({ ...body, key: request.headers.authorization, again: request.headers['x-oaklm-second-try'] })
       const next = answers.shift() ?? { findings: [] }
       if (Array.isArray(next)) return reply(next[0], { error: { message: next[1] } }, next[2])
       const content = typeof next === 'string' ? next : JSON.stringify(next)
